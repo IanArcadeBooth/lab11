@@ -1,3 +1,14 @@
+/*
+ * File: lab11.c
+ * Author: Ian Booth
+ * Date: 2026/04/06
+ * Description: This program uses the PLplot library to draw
+ * a graphical representation of an industrial process system.
+ * The diagram includes a containment structure, reactor,
+ * steam generator, turbine, generator, condenser, and
+ * cooling system with directional flow arrows.
+ */
+
 #include <stdio.h>
 #include <math.h>
 #include <plplot/plplot.h>
@@ -24,6 +35,15 @@ void drawTriangle(PLFLT x1, PLFLT y1,
     plline(4, x, y);
 }
 
+/*
+ * Description: Draws a rectangle using two corner points.
+ * @param x1: left x coordinate
+ * @param x2: right x coordinate
+ * @param y1: bottom y coordinate
+ * @param y2: top y coordinate
+ * @return: none
+ * side effects: draws a rectangle on the plot
+ */
 void rect(PLFLT x1, PLFLT x2, PLFLT y1, PLFLT y2)
 {
     PLFLT x[5] = {x1,x2,x2,x1,x1};
@@ -31,6 +51,15 @@ void rect(PLFLT x1, PLFLT x2, PLFLT y1, PLFLT y2)
     plline(5,x,y);
 }
 
+/*
+ * Description: Draws a straight line between two points.
+ * @param x1: starting x coordinate
+ * @param y1: starting y coordinate
+ * @param x2: ending x coordinate
+ * @param y2: ending y coordinate
+ * @return: none
+ * side effects: draws a line on the plot
+ */
 void line(PLFLT x1, PLFLT y1, PLFLT x2, PLFLT y2)
 {
     PLFLT x[2]={x1,x2};
@@ -38,6 +67,15 @@ void line(PLFLT x1, PLFLT y1, PLFLT x2, PLFLT y2)
     plline(2,x,y);
 }
 
+/*
+ * Description: Draws an ellipse centered at a point.
+ * @param xc: center x coordinate
+ * @param yc: center y coordinate
+ * @param rx: horizontal radius
+ * @param ry: vertical radius
+ * @return: none
+ * side effects: draws an ellipse on the plot
+ */
 void ellipse(PLFLT xc, PLFLT yc, PLFLT rx, PLFLT ry)
 {
     PLFLT x[120], y[120];
@@ -50,11 +88,26 @@ void ellipse(PLFLT xc, PLFLT yc, PLFLT rx, PLFLT ry)
     plline(120,x,y);
 }
 
+/*
+ * Description: Displays text at a given location.
+ * @param x: x coordinate of the text
+ * @param y: y coordinate of the text
+ * @param t: string to display
+ * @return: none
+ * side effects: writes text on the plot
+ */
 void text(PLFLT x, PLFLT y, const char *t)
 {
     plptex(x,y,1,0,0.5,t);
 }
 
+/*
+ * Description: Draws a right-pointing arrow.
+ * @param x: starting x coordinate
+ * @param y: starting y coordinate
+ * @return: none
+ * side effects: draws an arrow pointing right
+ */
 void arrowRight(PLFLT x, PLFLT y)
 {
     /* line */
@@ -66,6 +119,13 @@ void arrowRight(PLFLT x, PLFLT y)
                  x+3, y-2);
 }
 
+/*
+ * Description: Draws a left-pointing arrow.
+ * @param x: starting x coordinate
+ * @param y: starting y coordinate
+ * @return: none
+ * side effects: draws an arrow pointing left
+ */
 void arrowLeft(PLFLT x, PLFLT y)
 {
     line(x, y, x-6, y);
@@ -75,6 +135,13 @@ void arrowLeft(PLFLT x, PLFLT y)
                  x-3, y-2);
 }
 
+/*
+ * Description: Draws an upward-pointing arrow.
+ * @param x: starting x coordinate
+ * @param y: starting y coordinate
+ * @return: none
+ * side effects: draws an arrow pointing up
+ */
 void arrowUp(PLFLT x, PLFLT y)
 {
     line(x, y, x, y+6);
@@ -84,6 +151,13 @@ void arrowUp(PLFLT x, PLFLT y)
                  x+2, y+3);
 }
 
+/*
+ * Description: Draws a downward-pointing arrow.
+ * @param x: starting x coordinate
+ * @param y: starting y coordinate
+ * @return: none
+ * side effects: draws an arrow pointing down
+ */
 void arrowDown(PLFLT x, PLFLT y)
 {
     line(x, y, x, y-6);
@@ -93,6 +167,14 @@ void arrowDown(PLFLT x, PLFLT y)
                  x+2, y-3);
 }
 
+/*
+ * Description: Main function that initializes PLplot and draws
+ * the full industrial process diagram including reactor,
+ * turbine, generator, and cooling system.
+ * @param: none
+ * @return: returns 0 when program completes successfully
+ * side effects: opens a graphics window and renders the diagram
+ */
 int main(void)
 {
     plinit();
